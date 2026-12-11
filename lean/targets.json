@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015937-9832-AsgarliYipConjecture56MaximumCliquesThroughSubfield",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Assume that $\\omega(X)=\\sqrt{q}=p^{rt}$, where $\\omega(X)$ is the clique number of $X$. Then exactly two maximum cliques of $X$ contain the subfield $\\mathbb{F}_{p^t}$ of $\\mathbb{F}_q$.",
+          "title": "Asgarli–Yip Conjecture 5.6 on maximum cliques through a subfield",
+          "value": "Determines how many maximum cliques contain the distinguished subfield in a semi-primitive pseudo-Paley graph that attains the square-root clique bound."
+        },
+        "zh": {
+          "statement": "设 $X$ 的团数 $\\omega(X)=\\sqrt{q}=p^{rt}$。则 $X$ 中恰有两个最大团包含 $\\mathbb{F}_q$ 的子域 $\\mathbb{F}_{p^t}$。",
+          "title": "Asgarli–Yip 猜想 5.6：包含指定子域的最大团",
+          "value": "确定达到平方根团数上界的半本原伪 Paley 图中，包含指定子域的最大团个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shamil Asgarli",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Section 5.1, Conjecture 5.6, page 16. Definition 1.1 and equation (1), pages 1–2.",
+        "path": "README.md",
+        "prior_credit": "Asgarli and Yip posed Conjecture 5.6 and proved the Frobenius pairing result for maximum cliques that are subspaces containing one in Theorem 1.10.",
+        "revision": "80ad8ffec8551ef343593c9cf733b46a5151cd09",
+        "sha256": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54"
+      },
+      "state": "preparing",
+      "target_digest": "e9469f3af0ba9887206c57c901bcd08b8334093fc0f5235805788a00aceb064f"
+    }
+  }
 }
