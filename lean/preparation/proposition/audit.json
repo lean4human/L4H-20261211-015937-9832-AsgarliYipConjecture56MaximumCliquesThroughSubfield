@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive even r starts at two. The case d equal to one can enter the parameter block, but its sole admissible index set is excluded by the next block.",
+      "clause": "semiprimitive-parameters",
+      "conclusion": "These parameters determine the ambient finite field and the admissible class count for each graph instance to which the exact counting conclusion applies.",
+      "definitions": "The congruence is written as divisibility of the positive sum by twice d. The universal comparison makes t the least positive witness and the field exponent specifies the order q.",
+      "dependencies": "Definition 1.1 sets the semiprimitive convention. Section 5.2 explicitly requires positive exponents, and the congruence implies divisibility of q minus one.",
+      "hypotheses": "Primality, exclusion of two, positivity of d, r and t, and evenness of r appear explicitly. The target also states the divisibility required for the cyclotomic index.",
+      "nonvacuity": "Appendix C gives q equal to five to the fourth power with d equal to three. It uses the admissible prime five, least exponent one, and even r equal to two.",
+      "quantifiers": "The assertion ranges over every odd prime and every admissible positive triple of parameters. The bound variable s ranges over all positive candidate exponents.",
+      "scope_and_credit": "The parameter range comes from Asgarli and Yip on pages one, two and sixteen, with the even parity required by their independently numbered Conjecture 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generating subgroup contains minus one since q minus one is divisible by four times d. This makes the difference relation symmetric. Distinct vertices exclude loops.",
+      "clause": "fixed-cayley-graph",
+      "conclusion": "All cliques compared in the antecedent and the conclusion are finite vertex sets taken in this same Cayley graph with the same generator and index set.",
+      "definitions": "Generator powers with exponents in the designated residue class enumerate a cyclotomic coset. The clique predicate tests the difference of each distinct pair for membership in the union of those cosets.",
+      "dependencies": "The construction uses Definition 1.1 and equation (1), with multiplication in the cosets and subtraction in the additive Cayley graph. Natural exponents suffice in the finite cyclic subgroup.",
+      "hypotheses": "The generator has order equal to the field order minus one. The index finset lies in the prescribed range, has size d, contains zero, and differs from the finset of even indices.",
+      "nonvacuity": "The table on page twenty-eight includes the index set consisting of zero, one and three at q equal to five to the fourth power and d equal to three.",
+      "quantifiers": "The statement ranges over each primitive generator and then each admissible index finset. A single such choice fixes the adjacency relation for every clique in the implication.",
+      "scope_and_credit": "The graph and class construction follows Asgarli and Yip on pages one and two. The normalization at zero and the exclusion of the even indices are the conditions in Conjecture 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph whose clique number falls below the square-root size cannot supply the existential witness, so the conditional statement makes no counting assertion for that graph.",
+      "clause": "square-root-clique-number",
+      "conclusion": "The forward implication activates the cardinality conclusion when the clique number equals the square-root size, as stated in Conjecture 5.6.",
+      "definitions": "The clique number is the largest clique cardinality. Since the field order is a square, its positive square root is exactly p raised to the product of r and t.",
+      "dependencies": "Page two defines the clique number. Theorem 1.6 proves the square-root upper bound, and including that bound in the antecedent directly expresses the source equality.",
+      "hypotheses": "The antecedent requires attainment of the square-root size and rules out larger cliques. The containment condition applies later to the family being counted.",
+      "nonvacuity": "Appendix C reports clique number twenty-five for the graph of order six hundred twenty-five with index set consisting of zero, one and three.",
+      "quantifiers": "For each graph, the antecedent combines an existential quantifier over cliques of the specified size and a universal bound over every clique in that graph.",
+      "scope_and_credit": "Asgarli and Yip use equality of the clique number with the square root as the hypothesis of Conjecture 5.6 on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t is one the subfield is the prime subfield. When t exceeds one, checking membership of individual distinguished vertices alone does not express the universal condition.",
+      "clause": "subfield-containment",
+      "conclusion": "Each counted maximum clique contains the entire subfield of order p to the power t, including zero, one and every other element of that subfield.",
+      "definitions": "The unique subfield of the designated order is the fixed set of the map raising an element to the order of that subfield. The extension exponent is a multiple of t.",
+      "dependencies": "The finite-field fixed-point characterization applies because t divides twice the product of r and t. Lemma 5.1 identifies the subfield in the zeroth class apart from zero.",
+      "hypotheses": "The test uses the same ambient field and the same t fixed in the semiprimitive hypotheses. It introduces no subspace or dimension requirement on a clique.",
+      "nonvacuity": "In the example of order five to the fourth power the specified subfield has five elements, and Appendix C counts two cliques containing the full subfield.",
+      "quantifiers": "For each tested clique the containment requirement is universal over all elements of the ambient field that are fixed by the indicated Frobenius power.",
+      "scope_and_credit": "The specified field is the one named by Asgarli and Yip in Conjecture 5.6. Their Theorem 1.9 counts cliques containing the pair consisting of zero and one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A family with none, one or more than two qualifying maximum cliques violates the consequent for a graph satisfying the antecedent.",
+      "clause": "exactly-two-maximum-cliques",
+      "conclusion": "The two witnesses are distinct. Substituting either witness for the candidate proves it qualifies, and the forward direction shows every qualifying set equals one of the witnesses.",
+      "definitions": "A qualifying vertex set is a clique of the attained maximum size and contains every element of the specified subfield. Equality of finsets identifies cliques by their vertices.",
+      "dependencies": "The original conjecture states the exact count on page sixteen. Theorem 1.10 proves pairing in a restricted family, and Proposition 5.10 uses the count as a hypothesis.",
+      "hypotheses": "Both witnesses are governed by the original graph and the square-root clique number. The biconditional imposes qualification on each witness and exhausts all qualifying sets.",
+      "nonvacuity": "Appendix C reports two qualifying cliques for each graph in Table 1. The example with prime five and index set consisting of zero, one and three exhibits the claimed count.",
+      "quantifiers": "After fixing the graph and clique-number hypotheses, the conclusion existentially quantifies two finite vertex sets and universally compares them with every candidate vertex set.",
+      "scope_and_credit": "Asgarli and Yip proposed this count for every graph in the stated scope. The pinned Trureturing result settles their separate Conjecture 5.9 on two-dimensional subspaces.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc9f146f6f9d766c7210f8140831752015b8af774630b5331e7ad4da698e210f",
+  "repository": "lean4human/L4H-20261211-015937-9832-AsgarliYipConjecture56MaximumCliquesThroughSubfield",
+  "reviewer_operation": "site-review-zHAkvh04ED31_q0qqYISKvr5q9VCWJZaLIgcF_SdXks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the positive semiprimitive parameters and their congruence, the fixed graph and its class construction, the equality of the clique number, the entire distinguished subfield, and the exact count across all maximum cliques in that graph. The witnesses and universal biconditional preserve the source implication and its count without assuming that a clique has a subspace structure. Asgarli and Yip state this question independently as Conjecture 5.6 on page sixteen.",
+  "source_digest": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "## Definitions and assumptions",
+      "id": "semiprimitive-parameters",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n    ∀ d r t : ℕ,\n      0 < d → 0 < r → Even r → 0 < t →\n      (2 * d ∣ p ^ t + 1) →\n      (∀ s : ℕ, 0 < s → (2 * d ∣ p ^ s + 1) → t ≤ s) →\n      (2 * d ∣ p ^ (2 * r * t) - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be an odd prime and let $d$ and $r$ be positive integers with $r$ even. Let $t$ be the smallest positive integer such that $p^t\\equiv -1\\pmod{2d}$, and put $q=p^{2rt}$. Then $2d$ divides $q-1$.\n\nFix a generator $g$ of $\\mathbb{F}_q^\\times$ and set $C_j=g^j\\langle g^{2d}\\rangle$ for $0\\le j<2d$. Let $I\\subseteq\\{0,1,\\ldots,2d-1\\}$ satisfy $|I|=d$, $0\\in I$, and $I\\ne\\{2j:0\\le j<d\\}$. Put $D=\\bigcup_{j\\in I}C_j$.",
+      "id": "fixed-cayley-graph",
+      "lean_fragment": "let F := GaloisField p (2 * r * t)\n      ∀ g : F, IsPrimitiveRoot g (p ^ (2 * r * t) - 1) →\n        ∀ I : Finset ℕ, I ⊆ Finset.range (2 * d) → I.card = d → 0 ∈ I →\n          I ≠ (Finset.range d).image (fun j => 2 * j) →\n          let isClique := fun A : Finset F =>\n            ∀ x ∈ A, ∀ y ∈ A, x ≠ y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\omega(X)=\\sqrt{q}=p^{rt}$, where $\\omega(X)$ is the clique number of $X$.",
+      "id": "square-root-clique-number",
+      "lean_fragment": "∃ j ∈ I, ∃ k : ℕ, x - y = g ^ (j + (2 * d) * k)\n          let isMaximumClique := fun A : Finset F =>\n            isClique A ∧ A.card = p ^ (r * t)\n          let containsSubfield := fun A : Finset F =>\n            ∀ x : F, x ^ (p ^ t) = x → x ∈ A\n          (∃ A : Finset F, isMaximumClique A) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then exactly two maximum cliques of $X$ contain the subfield $\\mathbb{F}_{p^t}$ of $\\mathbb{F}_q$.",
+      "id": "subfield-containment",
+      "lean_fragment": "isClique A ∧ A.card = p ^ (r * t)\n          let containsSubfield := fun A : Finset F =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then exactly two maximum cliques of $X$ contain the subfield $\\mathbb{F}_{p^t}$ of $\\mathbb{F}_q$.",
+      "id": "exactly-two-maximum-cliques",
+      "lean_fragment": "(∀ A : Finset F, isClique A → A.card ≤ p ^ (r * t)) →\n          ∃ A B : Finset F, A ≠ B ∧\n            ∀ C : Finset F,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80ad8ffec8551ef343593c9cf733b46a5151cd09",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the class of graphs, expresses the clique number through attainment and an upper bound, and states that exactly two distinct maximum cliques contain every element of the subfield.",
+      "credit": "Shamil Asgarli and Chi Hoi Yip posed Conjecture 5.6 in Section 5.1. In Theorem 1.10 they proved a pairing result for square-root-size subspace cliques containing one in extensions of degree four over the distinguished subfield.",
+      "motivation": "Some semiprimitive pseudo-Paley graphs attain the square-root upper bound on clique size. The conjecture asks how many maximum cliques in such a graph contain the entire distinguished subfield.",
+      "statement": "Assume that $\\omega(X)=\\sqrt{q}=p^{rt}$, where $\\omega(X)$ is the clique number of $X$. Then exactly two maximum cliques of $X$ contain the subfield $\\mathbb{F}_{p^t}$ of $\\mathbb{F}_q$.",
+      "title": "Asgarli–Yip Conjecture 5.6 on maximum cliques through a subfield"
+    },
+    "zh": {
+      "contribution": "形式化目标明确了分圆类并集定义的图，用可达到的大小及上界表达团数，并断言恰有两个互异的最大团包含指定子域的全部元素。",
+      "credit": "Shamil Asgarli 和 Chi Hoi Yip 在论文第 5.1 节提出猜想 5.6。他们在定理 1.10 中证明，相对于指定子域的四次扩张中，大小达到平方根上界且包含一的子空间型团成对出现。",
+      "motivation": "一些半本原伪 Paley 图的团数达到顶点数的平方根上界。猜想询问这类图中有多少个最大团包含整个指定子域。",
+      "statement": "设 $X$ 的团数 $\\omega(X)=\\sqrt{q}=p^{rt}$。则 $X$ 中恰有两个最大团包含 $\\mathbb{F}_q$ 的子域 $\\mathbb{F}_{p^t}$。",
+      "title": "Asgarli–Yip 猜想 5.6：包含指定子域的最大团"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015937-9832-AsgarliYipConjecture56MaximumCliquesThroughSubfield",
+  "review_scope": {
+    "boundary_cases": "Positivity excludes the zero parameters. The even index set is excluded, including the only index set containing zero when d is one. The square-root count applies only once the clique number reaches that size.",
+    "correspondence": {
+      "conclusion": "There exist two distinct maximum cliques containing the specified subfield, and every maximum clique containing that subfield equals one of the two.",
+      "correspondence": "The finite vertex sets encode cliques, the exact clique number is equivalently attainment and a universal upper bound, and the field fixed-point predicate characterizes the required subfield.",
+      "definitions": "The source uses a primitive generator, cyclotomic cosets and their union as an additive Cayley connection set. The target uses generator powers and tests differences of distinct vertices.",
+      "hypotheses": "The graph has odd prime characteristic, positive semiprimitive parameters with even r and least positive t, an admissible index set containing zero and excluding the even index set, and the specified clique number.",
+      "reviewer": "site-review-zHAkvh04ED31_q0qqYISKvr5q9VCWJZaLIgcF_SdXks",
+      "scope": "The target ranges over the full parameter and graph scope of Conjecture 5.6. The count includes all qualifying maximum cliques of each fixed graph.",
+      "source_statement": "The source is Conjecture 5.6 in Section 5.1 on page sixteen of version five, with graph definitions on pages one and two."
+    },
+    "dependencies": "Definition 1.1 and equation (1) fix the graph, and the finite-field construction supplies the subfield fixed points. Theorem 1.6 provides the matching square-root bound in the paper.",
+    "domains": "The parameters and class indices are natural numbers, the vertices are elements of the finite field of order q, and cliques and the index set are finite sets.",
+    "nonvacuity": "Table 1 in Appendix C reports a graph of order five to the fourth power with d equal to three and index set consisting of zero, one and three. Its clique number is twenty-five and Appendix C reports two maximum cliques containing the specified subfield.",
+    "preparer": "site-publication-80ad8ffec8551ef343593c9cf733b46a5151cd09",
+    "reviewer": "site-review-zHAkvh04ED31_q0qqYISKvr5q9VCWJZaLIgcF_SdXks",
+    "source_sha256": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54",
+    "target_digest": "e9469f3af0ba9887206c57c901bcd08b8334093fc0f5235805788a00aceb064f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Section 5.1, Conjecture 5.6, page 16. Definition 1.1 and equation (1), pages 1–2.",
+    "path": "README.md",
+    "prior_credit": "Asgarli and Yip posed Conjecture 5.6 and proved the Frobenius pairing result for maximum cliques that are subspaces containing one in Theorem 1.10.",
+    "revision": "80ad8ffec8551ef343593c9cf733b46a5151cd09",
+    "sha256": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54"
+  },
+  "source_digest": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54",
+  "sources": {
+    "README.md": {
+      "sha256": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n    ∀ d r t : ℕ,\n      0 < d → 0 < r → Even r → 0 < t →\n      (2 * d ∣ p ^ t + 1) →\n      (∀ s : ℕ, 0 < s → (2 * d ∣ p ^ s + 1) → t ≤ s) →\n      (2 * d ∣ p ^ (2 * r * t) - 1) →\n      let F := GaloisField p (2 * r * t)\n      ∀ g : F, IsPrimitiveRoot g (p ^ (2 * r * t) - 1) →\n        ∀ I : Finset ℕ, I ⊆ Finset.range (2 * d) → I.card = d → 0 ∈ I →\n          I ≠ (Finset.range d).image (fun j => 2 * j) →\n          let isClique := fun A : Finset F =>\n            ∀ x ∈ A, ∀ y ∈ A, x ≠ y →\n              ∃ j ∈ I, ∃ k : ℕ, x - y = g ^ (j + (2 * d) * k)\n          let isMaximumClique := fun A : Finset F =>\n            isClique A ∧ A.card = p ^ (r * t)\n          let containsSubfield := fun A : Finset F =>\n            ∀ x : F, x ^ (p ^ t) = x → x ∈ A\n          (∃ A : Finset F, isMaximumClique A) →\n          (∀ A : Finset F, isClique A → A.card ≤ p ^ (r * t)) →\n          ∃ A B : Finset F, A ≠ B ∧\n            ∀ C : Finset F,\n              (isMaximumClique C ∧ containsSubfield C) ↔ (C = A ∨ C = B)\n",
+    "state": "preparing",
+    "target_digest": "e9469f3af0ba9887206c57c901bcd08b8334093fc0f5235805788a00aceb064f"
+  },
+  "target_id": "proposition"
+}
