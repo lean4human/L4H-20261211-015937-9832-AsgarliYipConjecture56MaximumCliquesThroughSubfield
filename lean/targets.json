@@ -24,6 +24,30 @@
           "value": "确定达到平方根团数上界的半本原伪 Paley 图中，包含指定子域的最大团个数。"
         }
       },
+      "review": {
+        "boundary_cases": "Positivity excludes the zero parameters. The even index set is excluded, including the only index set containing zero when d is one. The square-root count applies only once the clique number reaches that size.",
+        "correspondence": {
+          "conclusion": "There exist two distinct maximum cliques containing the specified subfield, and every maximum clique containing that subfield equals one of the two.",
+          "correspondence": "The finite vertex sets encode cliques, the exact clique number is equivalently attainment and a universal upper bound, and the field fixed-point predicate characterizes the required subfield.",
+          "definitions": "The source uses a primitive generator, cyclotomic cosets and their union as an additive Cayley connection set. The target uses generator powers and tests differences of distinct vertices.",
+          "hypotheses": "The graph has odd prime characteristic, positive semiprimitive parameters with even r and least positive t, an admissible index set containing zero and excluding the even index set, and the specified clique number.",
+          "reviewer": "site-review-zHAkvh04ED31_q0qqYISKvr5q9VCWJZaLIgcF_SdXks",
+          "scope": "The target ranges over the full parameter and graph scope of Conjecture 5.6. The count includes all qualifying maximum cliques of each fixed graph.",
+          "source_statement": "The source is Conjecture 5.6 in Section 5.1 on page sixteen of version five, with graph definitions on pages one and two."
+        },
+        "dependencies": "Definition 1.1 and equation (1) fix the graph, and the finite-field construction supplies the subfield fixed points. Theorem 1.6 provides the matching square-root bound in the paper.",
+        "domains": "The parameters and class indices are natural numbers, the vertices are elements of the finite field of order q, and cliques and the index set are finite sets.",
+        "evidence": {
+          "audit_sha256": "cad92d266958a58e6d165eebf178042fb046b290174f562d913cbf1926db2052",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc9f146f6f9d766c7210f8140831752015b8af774630b5331e7ad4da698e210f"
+        },
+        "nonvacuity": "Table 1 in Appendix C reports a graph of order five to the fourth power with d equal to three and index set consisting of zero, one and three. Its clique number is twenty-five and Appendix C reports two maximum cliques containing the specified subfield.",
+        "preparer": "site-publication-80ad8ffec8551ef343593c9cf733b46a5151cd09",
+        "reviewer": "site-review-zHAkvh04ED31_q0qqYISKvr5q9VCWJZaLIgcF_SdXks",
+        "source_sha256": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54",
+        "target_digest": "e9469f3af0ba9887206c57c901bcd08b8334093fc0f5235805788a00aceb064f"
+      },
       "source": {
         "authors": [
           "Shamil Asgarli",
@@ -35,7 +59,7 @@
         "revision": "80ad8ffec8551ef343593c9cf733b46a5151cd09",
         "sha256": "bf0bbd5c2e1d4dfaced92286fde5636c5254380666ad42253d9873597d6aec54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9469f3af0ba9887206c57c901bcd08b8334093fc0f5235805788a00aceb064f"
     }
   }
